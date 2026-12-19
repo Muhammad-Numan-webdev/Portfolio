@@ -122,6 +122,7 @@
                         <li><a href="#about">About</a></li>
                         <li><a href="#skills">Skills</a></li>
                         <li><a href="#projects">Projects</a></li>
+                        <li><a href="#certificates">Certificates</a></li>
                         <li><a href="#journey">Journey</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
@@ -815,6 +816,7 @@
                     <a href="#about">About</a>
                     <a href="#skills">Skills</a>
                     <a href="#projects">Projects</a>
+                    <a href="#certificates">Certificates</a>
                     <a href="#journey">Journey</a>
                     <a href="#contact">Contact</a>
                 </div>
@@ -1316,6 +1318,33 @@
                         card.style.transform = '';
                     }, 300);
                 });
+            });
+
+
+            // Certificate lightbox
+            const certLightbox = document.getElementById('certLightbox');
+            const certLightboxImg = document.getElementById('certLightboxImg');
+            const certLightboxClose = document.getElementById('certLightboxClose');
+
+            document.querySelectorAll('.certificate-img').forEach(box => {
+                box.addEventListener('click', () => {
+                    const img = box.querySelector('img');
+                    if (!img || img.style.display === 'none') return; // image na ho to kuch na kare
+                    certLightboxImg.src = box.getAttribute('data-full') || img.src;
+                    certLightbox.classList.add('active');
+                });
+            });
+
+            function closeCertLightbox() {
+                certLightbox.classList.remove('active');
+            }
+
+            certLightboxClose.addEventListener('click', closeCertLightbox);
+            certLightbox.addEventListener('click', (e) => {
+                if (e.target === certLightbox) closeCertLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeCertLightbox();
             });
 
             // Add floating particles to hero background
