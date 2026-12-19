@@ -1328,9 +1328,9 @@
 
             document.querySelectorAll('.certificate-img').forEach(box => {
                 box.addEventListener('click', () => {
-                    const img = box.querySelector('img');
-                    if (!img || img.style.display === 'none') return; // image na ho to kuch na kare
-                    certLightboxImg.src = box.getAttribute('data-full') || img.src;
+                    const thumb = box.querySelector('img');
+                    if (!thumb) return;
+                    certLightboxImg.src = thumb.getAttribute('src');
                     certLightbox.classList.add('active');
                 });
             });
@@ -1346,7 +1346,7 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') closeCertLightbox();
             });
-
+            
             // Add floating particles to hero background
             createFloatingShapes();
         });
